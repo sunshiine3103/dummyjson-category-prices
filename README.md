@@ -57,3 +57,29 @@ python src/collect.py
 ```bash
 pip install -r requirements.txt
 python src/clean.py
+```
+
+### Запуск в Docker
+```bash
+docker compose up --build
+```
+`data/` подключается как volume, поэтому файлы сохраняются на компьютере в `data/processed/`.
+
+### Выходные файлы
+- `data/processed/clean.csv` — очищенный датасет (194 строки).
+- `data/processed/cleaning_journal.csv` — журнал правил очистки.
+
+### Проверки (assert)
+- результат не пустой;
+- `id` уникален и без пропусков;
+- нет пропусков в `title`, `price`, `category`, `rating`, `stock`;
+- `price > 0`, `rating` от 0 до 5, `stock >= 0`;
+- сохранено не менее 90% строк.
+
+### Документация
+- `docs/data_dictionary.md` — словарь данных.
+- `docs/cleaning_decisions.md` — обоснование очистки.
+
+### Ограничения
+Данные DummyJSON учебные. Поле `stock_value = price * stock` не учитывает скидки.
+Повторный запуск перезаписывает `clean.csv` и `cleaning_journal.csv`, дубликаты не копятся.
