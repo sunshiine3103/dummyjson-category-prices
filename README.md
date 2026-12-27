@@ -83,3 +83,50 @@ docker compose up --build
 ### Ограничения
 Данные DummyJSON учебные. Поле `stock_value = price * stock` не учитывает скидки.
 Повторный запуск перезаписывает `clean.csv` и `cleaning_journal.csv`, дубликаты не копятся.
+
+## ДЗ 4 — Flask + Docker-шаблон
+
+Для веб-графика используется файл `data/products.csv` (194 строки, подготовлен из `data/processed/clean.csv`).
+Одна строка — один товар каталога DummyJSON.
+Источник: https://dummyjson.com/products, дата снимка: 2026-12-20 23:58:56.
+Ограничения: данные синтетические, учебные.
+
+### Три столбца
+- `category` — ось X;
+- `price` — ось Y (цена, USD);
+- `price_group` — фильтр (`low`, `mid`, `high`).
+
+### Фильтр
+- `all` — Все группы
+- `low` — До $50
+- `mid` — $50–500
+- `high` — От $500
+
+### График
+- `CHART_TYPE = "bar"`
+- `AGGREGATION = "mean"`
+- `X_IS_DATE = False`
+
+### Проверочные URL
+- `/`
+- `/?filter=low`
+- `/?filter=mid`
+- `/?filter=high`
+- `/chart.png?filter=low`
+- `/?filter=bad` — ошибка 400
+
+### Запуск
+Локально:
+python check_setup.py
+python app.py
+
+Docker:
+docker compose up --build
+
+`data/` монтируется как volume `./data:/app/data:ro` и не копируется в образ.
+
+### Скриншот
+`screenshot.png`
+
+### Использование ИИ
+Использован готовый Flask + Docker-шаблон преподавателя; настройки `config.py` и подготовка `data/products.csv` выполнены с помощью ИИ (ChatGPT).
